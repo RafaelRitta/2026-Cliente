@@ -7,7 +7,7 @@ import veiculoRoutes from './routes/VeiculoRoutes.js';
 import aluguelRoutes from './routes/AluguelRoutes.js';
 import clienteRoutes from './routes/ClienteRoutes.js';
 
-const PORT = 3000;
+const PORT = 3001;
 const app = express();
 
 app.use(express.urlencoded({ extended: true }));

@@ -25,6 +25,7 @@
                 <a href="/">Veículos</a>
                 <a href="/agendamento">Alugar</a>
                 <% if (clienteLogado) { %>
+                    <a href="/meus-alugueis">Meus Aluguéis</a>
                     <span>Olá, <%= clienteLogado.nome %></span>
                     <a href="/logout">Sair</a>
                     <% } else { %>

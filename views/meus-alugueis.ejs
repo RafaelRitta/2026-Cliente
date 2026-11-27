@@ -1,0 +1,34 @@
+<%- include('./header') %>
+
+    <main>
+        <h2 style="text-align: center; margin-bottom: 20px;">Meus Aluguéis</h2>
+
+        <section class="vehicle-grid">
+            <% if (alugueis && alugueis.length > 0) { %>
+                <% alugueis.forEach(aluguel => { %>
+                    <article class="vehicle-card">
+                        <% if (aluguel.veiculo) { %>
+                            <img src="<%= aluguel.veiculo.foto || 'https://via.placeholder.com/300x180' %>"
+                                alt="Foto do <%= aluguel.veiculo.marca %> <%= aluguel.veiculo.modelo %>">
+                            <div class="vehicle-info">
+                                <h3><%= aluguel.veiculo.marca %> <%= aluguel.veiculo.modelo %></h3>
+                                <p>Ano: <%= aluguel.veiculo.ano %></p>
+                                <p>Data de Retirada: <%= new Date(aluguel.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %></p>
+                                <p class="price">Total: R$ <%= aluguel.valor.toFixed(2).replace('.', ',') %></p>
+                            </div>
+                        <% } else { %>
+                            <div class="vehicle-info">
+                                <h3>Veículo indisponível no catálogo</h3>
+                                <p>Data: <%= new Date(aluguel.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %></p>
+                                <p class="price">Total: R$ <%= aluguel.valor.toFixed(2).replace('.', ',') %></p>
+                            </div>
+                        <% } %>
+                    </article>
+                <% }) %>
+            <% } else { %>
+                <p style="text-align: center; width: 100%;">Você ainda não possui nenhum aluguel registrado.</p>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include('./footer') %>

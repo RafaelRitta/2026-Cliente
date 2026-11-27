@@ -36,7 +36,23 @@ export default class AluguelController {
                 valor: valorTotal
             })
 
-            res.redirect('/')
+            res.redirect('/meus-alugueis')
+        }
+
+        this.list = async (req, res) => {
+            if (!req.session.cliente) {
+                return res.redirect('/login')
+            }
+
+            const alugueis = await Aluguel.find({ cliente: req.session.cliente.id })
+                .populate('veiculo')
+                .sort({ data: -1 })
+
+            res.render('meus-alugueis', {
+                title: 'AutoLoca - Meus Aluguéis',
+                alugueis,
+                clienteLogado: req.session.cliente
+            })
         }
     }
 }
