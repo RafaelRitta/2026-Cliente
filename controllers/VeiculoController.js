@@ -7,8 +7,7 @@ export default class VeiculoController {
             const veiculos = await Veiculo.find({})
             res.render('index', {
                 title: 'AutoLoca - Veículos',
-                veiculos,
-                clienteLogado: req.session.cliente || null
+                veiculos
             })
         }
     }
